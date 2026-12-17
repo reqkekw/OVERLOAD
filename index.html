@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11131b">
+  <title>OVERLOAD — Reactor Core</title>
+</head>
+<body>
+  <main id="shell">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="OVERLOAD"><span class="brand-icon">⬡</span> OVERLOAD</a>
+      <span class="mast-location"><i></i> REACTOR CORE</span>
+      <button id="toggle-music" class="quiet" type="button">♫ Включить музыку</button>
+      <button id="open-settings" class="quiet" type="button">Настройки</button>
+    </header>
+    <section id="field" aria-label="Арена Reactor Core">
+      <div id="canvas"></div>
+      <div id="screen"></div>
+      <div id="hud" hidden></div>
+      <div id="score" hidden></div>
+      <div id="notice" role="status"></div>
+    </section>
+    <footer class="footer"><span><i></i><span id="connection">Подключение</span></span><span id="footer-controls"><kbd>WASD</kbd> Движение <kbd>ЛКМ</kbd> Огонь <kbd>Q</kbd> Охладить <kbd>SPACE</kbd> Рывок <kbd>TAB</kbd> Счёт</span></footer>
+  </main>
+  <dialog id="settings">
+    <form method="dialog">
+      <div class="eyebrow">Параметры игры</div>
+      <h2>Настройки</h2>
+      <label>Музыка <input id="music" type="range" min="0" max="1" step="0.05"></label>
+      <label>Звуки боя <input id="volume" type="range" min="0" max="1" step="0.05"></label>
+      <label>Эффекты <select id="quality"><option value="high">Полные</option><option value="low">Сокращённые</option></select></label>
+      <label>Частота кадров <select id="fps"><option value="60">60 FPS</option><option value="30">30 FPS</option></select></label>
+      <p class="muted" id="fps-reading"></p>
+      <button class="primary" value="close">Готово</button>
+    </form>
+  </dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
